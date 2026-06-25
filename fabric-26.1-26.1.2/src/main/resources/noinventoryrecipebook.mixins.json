@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "dev.lumyrix.noinventoryrecipebook.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "RecipeBookVisibilityMixin",
+    "InventoryScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

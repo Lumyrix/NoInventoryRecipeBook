@@ -1,0 +1,23 @@
+plugins { id 'fabric-loom' version '1.15.5' }
+version = project.mod_version
+group = project.maven_group
+base { archivesName = project.archives_base_name + "-1.21-1.21.11" }
+
+dependencies {
+    mappings loom.officialMojangMappings()
+    minecraft "com.mojang:minecraft:${rootProject.minecraft_1_21_11}"
+    modImplementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader}"
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand 'version': project.version }
+}
+
+tasks.withType(JavaCompile).configureEach { it.options.release = 21 }
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}

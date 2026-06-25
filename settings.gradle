@@ -1,0 +1,11 @@
+pluginManagement {
+    repositories {
+        maven { url = 'https://maven.fabricmc.net/' }
+        gradlePluginPortal()
+    }
+}
+rootProject.name = 'noinventoryrecipebook'
+include 'common'
+include 'fabric-1.21-1.21.11'
+include 'fabric-26.1-26.1.2'
+include 'fabric-26.2'
